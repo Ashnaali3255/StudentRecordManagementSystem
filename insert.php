@@ -36,7 +36,7 @@ if(isset($_POST['submit'])) {
 </form>
 
 <br>
-<a href="display.php">View Students</a>
+<a href="display.php" class="add-btn">View Students</a>
 
 </body>
 </html>

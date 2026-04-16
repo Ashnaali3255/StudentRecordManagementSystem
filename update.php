@@ -1,6 +1,9 @@
 <?php
 include 'db_connect.php';
 
+$message = "";
+$type = "";
+
 $id = $_GET['id'];
 
 $result = mysqli_query($conn, "SELECT * FROM students WHERE id=$id");
@@ -13,9 +16,11 @@ if(isset($_POST['update'])) {
     $sql = "UPDATE students SET age='$age', email='$email' WHERE id=$id";
 
     if(mysqli_query($conn, $sql)) {
-        echo "Record Updated!";
+        $message = "Record Updated Successfully!";
+        $type = "success";
     } else {
-        echo "Error: " . mysqli_error($conn);
+        $message = "Error: " . mysqli_error($conn);
+        $type = "error";
     }
 }
 ?>
@@ -24,6 +29,7 @@ if(isset($_POST['update'])) {
 <html>
 <head>
     <title>Update Student</title>
+    <link rel="stylesheet" href="update_style.css">
 </head>
 <body>
 
@@ -31,11 +37,20 @@ if(isset($_POST['update'])) {
 
 <form method="POST">
     Name: <input type="text" value="<?php echo $row['name']; ?>" disabled><br><br>
+    
     Age: <input type="number" name="age" value="<?php echo $row['age']; ?>"><br><br>
+    
     Email: <input type="email" name="email" value="<?php echo $row['email']; ?>"><br><br>
 
     <input type="submit" name="update" value="Update">
 </form>
+
+<!-- Message Display -->
+<?php if($message != "") { ?>
+    <div class="message <?php echo $type; ?>">
+        <?php echo $message; ?>
+    </div>
+<?php } ?>
 
 <br>
 <a href="display.php">Back</a>

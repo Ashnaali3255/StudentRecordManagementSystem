@@ -42,7 +42,7 @@ while($row = mysqli_fetch_assoc($result)) {
 </table>
 
 <br>
-<a href="insert.php">Add New Student</a>
+<a href="insert.php" class="add-btn">+ Add New Student</a>
 
 </body>
 </html>
